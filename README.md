@@ -31,7 +31,7 @@ FruitBox never patches FL Studio, injects code, changes process memory, loads th
 ## Recommended technology
 
 - C# on .NET 10 LTS for domain, application and services.
-- Avalonia UI 12 for the desktop interface and cross-platform UI foundation.
+- Avalonia UI 12.1.x (12.1.4 was the latest release confirmed in the 2027-01-01 review) for desktop UI.
 - SQLite for local state; use FTS5 for indexed search when the shipped SQLite build supports it.
 - Platform-specific adapters for window tracking, hotkeys, accessibility and host handoff.
 - No C++ helper unless a measured, tested native API requirement cannot be met safely from .NET.
@@ -44,10 +44,11 @@ Windows is the first implementation target. The domain model and data formats re
 2. [Product definition](docs/product/product-definition.md)
 3. [Technical architecture](docs/architecture/technical-architecture.md)
 4. [FL Studio integration contract](docs/architecture/fl-studio-compatibility-contract.md)
-5. [Safe database synchronization](docs/architecture/plugin-database-sync-safety.md)
-6. [Interface specification](docs/ux/interaction-and-interface-spec.md)
-7. [Implementation gates](docs/roadmap/implementation-gates.md)
-8. [OpenCode instructions](AGENTS.md)
+5. [AI assistance boundary](docs/architecture/ai-assistance-boundary.md)
+6. [Safe database synchronization](docs/architecture/plugin-database-sync-safety.md)
+7. [Interface specification](docs/ux/interaction-and-interface-spec.md)
+8. [Implementation gates](docs/roadmap/implementation-gates.md)
+9. [OpenCode instructions](AGENTS.md)
 
 ## Safety principles
 

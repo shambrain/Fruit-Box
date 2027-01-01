@@ -4,7 +4,7 @@
 
 Use a modular monolith for the first release. FruitBox is a local desktop companion; microservices/network services would add failure modes without a demonstrated benefit.
 
-Use C# on .NET 10 LTS, Avalonia UI 12, SQLite and platform adapters. Windows is the first implementation target; the domain model remains portable. A native C++ helper is not a default dependency.
+Use C# on .NET 10 LTS, Avalonia UI 12.1.x (12.1.4 was the latest released patch confirmed on 2027-01-01), SQLite and platform adapters. Windows is the first implementation target; the domain model remains portable. A native C++ helper is not a default dependency.
 
 ## Proposed solution layout
 
@@ -16,18 +16,22 @@ Use C# on .NET 10 LTS, Avalonia UI 12, SQLite and platform adapters. Windows is 
 - src/FruitBox.Platform.Abstractions — host-window, hotkey, path and accessibility contracts.
 - src/FruitBox.Platform.Windows — Win32 tracking, hotkeys, DPI and guarded keyboard handoff.
 - src/FruitBox.Platform.MacOS — later implementation; no stub may report unsupported capabilities as working.
+- src/FruitBox.AI.Abstractions — provider-neutral capability, structured generation and optional embedding interfaces.
+- src/FruitBox.AI.Ollama — optional local HTTP provider adapter.
+- src/FruitBox.AI.OnnxRuntime — optional local .NET inference adapter, added only after model/provider compatibility tests.
 - tests/FruitBox.Domain.Tests
 - tests/FruitBox.Application.Tests
 - tests/FruitBox.Infrastructure.Tests
 - tests/FruitBox.FlStudio.Tests
 - tests/FruitBox.Platform.Tests
+- tests/FruitBox.AI.Tests
 - tests/FruitBox.EndToEnd.Tests
 
 ## Dependency direction
 
-Domain depends on no UI, database, OS or FL assemblies. Application depends on Domain and interfaces. Infrastructure implements persistence and filesystem services. Platform adapters implement OS operations. Desktop composes services through dependency injection.
+Domain depends on no UI, database, OS, AI SDK or FL assemblies. Application depends on Domain and interfaces. Infrastructure implements persistence and filesystem services. Platform adapters implement OS operations. AI adapters implement only the AI abstractions and receive bounded, user-approved data transfer objects. Desktop composes services through dependency injection.
 
-No view model may directly mutate FL files or call P/Invoke.
+No view model may directly mutate FL files, call P/Invoke or call a model SDK.
 
 ## Core services
 
@@ -43,7 +47,8 @@ No view model may directly mutate FL files or call P/Invoke.
 - CompatibilityService — resolves host/version/platform capability profile.
 - CommandRegistry — exposes safe FruitBox actions to FLow and FLDeck.
 - OverlayCoordinator — controls window tracking, hide/show and focus.
-- SuggestionService — optional user-approved metadata/tag suggestions.
+- SuggestionService — accepts validated, user-approved AI suggestions; has a deterministic no-AI fallback.
+- AiPolicyService — constrains provider inputs, structured outputs, privacy and consent.
 
 ## Data flow
 
@@ -52,11 +57,12 @@ No view model may directly mutate FL files or call P/Invoke.
 3. Normalize plugin identities while retaining ambiguity.
 4. Store records in SQLite.
 5. Apply FruitBox tags, collections and aliases.
-6. Search the independent catalog.
-7. Build a sync preview for selected native collections.
-8. Require the relevant FL instance to be confirmed closed.
-9. Snapshot, stage, validate, journal, commit and verify.
-10. Hand off to the native F8 picker; FL remains responsible for loading.
+6. Search the independent catalog using deterministic search.
+7. Optionally augment results using validated local AI query intent/embeddings.
+8. Build a sync preview for selected native collections.
+9. Require the relevant FL instance to be confirmed closed.
+10. Snapshot, stage, validate, journal, commit and verify.
+11. Hand off to the native F8 picker; FL remains responsible for loading.
 
 ## Search and persistence
 
@@ -71,6 +77,8 @@ Suggested entities:
 - SyncRun, SyncOperation and BaselineFile: transaction history and conflict detection.
 - CompatibilityNote and AiSuggestion: user-authored notes and optional suggestions.
 
+AI outputs do not become authoritative catalog fields until approved. The user can disable or remove all AI model adapters without losing core functionality.
+
 ## Performance budgets
 
 Targets to measure, not claims:
@@ -81,6 +89,7 @@ Targets to measure, not claims:
 - Thumbnail decoding and indexing off the UI thread.
 - Import is cancellable and restart-safe.
 - FruitBox never consumes audio-thread time.
+- AI calls never block keyboard search; show a separate cancellable suggestion state.
 
 Publish benchmark fixtures and hardware details for any performance claim.
 
@@ -95,3 +104,4 @@ Publish benchmark fixtures and hardware details for any performance claim.
 - Migration failure: preserve prior catalog and enter recovery mode.
 - Interrupted sync: consult journal and recover/rollback explicitly.
 - Unsupported host version: local catalog still works; native write/handoff disabled.
+- AI provider missing/timeout/malformed output: deterministic search remains available; discard invalid suggestion without changing catalog.
