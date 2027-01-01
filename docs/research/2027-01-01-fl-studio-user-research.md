@@ -78,7 +78,7 @@ Official behavior:
 - Certain VST2/VST3 and 32/64-bit variants can be combined.
 
 Community evidence:
-- March 2026 forum report: Windows 10 / FL 5.3.1.9 user says fast scans can make plugins appear missing, while Verify is slow; older Waves entries allegedly disappear after a quick scan.
+- March 2026 forum report: Windows 10 / FL Studio build 5319 user says fast scans can make plugins appear missing, while Verify is slow; older Waves entries allegedly disappear after a quick scan. The forum post does not establish a newer dotted release number, so this is recorded as the build string shown by the author.
   - https://forum.image-line.com/viewtopic.php?t=339661
 - February 2026 forum report: Waves user says older entries disappear after a fast scan following successful verification.
   - https://forum.image-line.com/viewtopic.php?t=339259
