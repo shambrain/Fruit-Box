@@ -13,11 +13,12 @@ Search indexing is not a complete archive of every Reddit post or forum thread. 
 
 ## Current version baseline
 
-Image-Line's release history shows:
+Image-Line's release history and official release announcement show:
 - 2026.2: 2026-12-01.
 - 2026.2.1: 2026-12-08.
 - 2026.2.2: 2026-12-14.
 - **2026.2.3: 2026-12-21, the latest public release shown in the history checked for this 2027-01-01 snapshot.**
+- Official forum download builds for 2026.2.3 are Windows 26.2.3.5893 and macOS 26.2.3.5744. The 2026.2.3 maintenance changelog is dated 2026-12-17; the release announcement is dated 2026-12-21.
 
 Relevant recent changes:
 - 2026.2 adds up to 25 mixer effect slots per track, drag-and-drop effect ordering, customizable shortcuts for the Toolbar, Main Menu and Channel Rack, a pinned Nebula preset picker, MIDI file preview in the Browser and Absolute Routing for supported plugins.
@@ -30,6 +31,52 @@ Sources:
 - https://www.image-line.com/fl-studio/release
 
 Do not call the project “FL Studio 2027” or assume a 2027 FL release exists at this research date. Refresh the compatibility baseline before every release.
+
+## Additional late-2026 workflow evidence
+
+A late-December 2026 r/FL_Studio discussion about moving to FL Studio records several workflow complaints beyond plugin discovery:
+- Playlist and Mixer organization degrades when users improvise without establishing a template or naming convention.
+- Floating-window management can feel crowded, particularly on a single display; some users instead distribute Playlist, Channel Rack and Mixer across multiple monitors.
+- Automation clips and large sessions require deliberate naming, placement and color conventions.
+- Users describe relying on templates, color coding, track naming, custom shortcuts and MIDI/controller macros to keep the workspace manageable.
+
+Source:
+- https://www.reddit.com/r/FL_Studio/comments/1yq68zd
+
+Product interpretation:
+- FruitBox can provide FLDeck pages for launching user-configured FruitBox views, saved collection contexts and safe host handoffs; FLDock can offer a compact companion surface and predictable hide/restore behavior.
+- A future template library may store user-authored setup notes and links to FL template files, but it must not edit a project or template automatically.
+- Do not claim that FruitBox can dock FL's internal floating windows, reorganize Playlist clips, repair automation placement, alter Mixer routing or fix PDC/audio dropouts.
+- Do not turn this into an alternate DAW project-management application before the plugin workflow is proven.
+
+The discussion is anecdotal. It demonstrates diverse workflows rather than consensus: some producers prefer multiple monitors and floating windows, while others prefer compact keyboard/controller operation. FruitBox should support optional modes rather than enforce one workspace arrangement.
+
+## Current host features FruitBox must not duplicate
+
+FL Studio 2026.2 already adds the Nebula Preset Explorer, which browses instrument presets by sound, plugin, category and installed edition; the picker can be pinned. The same release adds pattern organization choices to create an instrument track per pattern or group new pattern tracks beneath the first pattern. It also adds 25 Mixer effect slots, drag/drop effect ordering and Absolute Routing for supported plugins.
+
+Sources:
+- https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_new.htm
+- https://www.image-line.com/fl-studio/release
+
+Product boundary:
+- Nebula is an instrument-preset explorer, not a unified cross-vendor plugin catalog; FruitBox should focus on third-party plugin identities, custom user collections, tags, notes, aliases, variants and action search.
+- Native Mixer ordering, track organization and Absolute Routing belong to FL Studio. FruitBox may store recipes or notes, not mirror live state without a supported API.
+- Existing native search, shortcuts and picker actions must be acknowledged in the UX and help text.
+
+## Framework version snapshot
+
+At the January 1, 2027 research cutoff:
+- .NET 10.0.16 is the active LTS patch; .NET 11.0.1 is active STS. FruitBox chooses .NET 10 LTS for the longer support horizon, not because .NET 11 is unavailable.
+- Avalonia 12.2.2 was released December 15, 2026 and is the latest listed stable release in the repository history checked for this snapshot. Avalonia 12 targets .NET 8 and later; .NET 10 is the recommended target in the Avalonia 12 migration documentation.
+- Avalonia lists Windows 10 22H2 (build 19045) as Tier 2, while Windows 11 22H2/24H2 is Tier 1 in the platform matrix. Windows 10 must therefore be explicitly tested and not casually described as Tier 1.
+- Dependency versions must be rechecked before implementation lockfile creation and every release.
+
+Sources:
+- https://dotnet.microsoft.com/en-us/platform/support/policy
+- https://github.com/AvaloniaUI/Avalonia/releases
+- https://docs.avaloniaui.net/docs/avalonia12-breaking-changes
+- https://docs.avaloniaui.net/docs/supported-platforms
 
 ## Correcting the original problem statement
 

@@ -4,7 +4,7 @@
 
 Use a modular monolith for the first release. FruitBox is a local desktop companion; microservices/network services would add failure modes without a demonstrated benefit.
 
-Use C# on .NET 10 LTS, Avalonia UI 12.1.x (12.1.4 was the latest released patch confirmed on 2027-01-01), SQLite and platform adapters. Windows is the first implementation target; the domain model remains portable. A native C++ helper is not a default dependency.
+Use C# on .NET 10 LTS, Avalonia UI 12.2.2 (the latest stable release verified on 2027-01-01), SQLite and platform adapters. .NET 11 STS exists, but .NET 10 LTS is selected for its longer support lifecycle. Windows is the first implementation target; the domain model remains portable. A native C++ helper is not a default dependency.
 
 ## Proposed solution layout
 
@@ -78,6 +78,10 @@ Suggested entities:
 - CompatibilityNote and AiSuggestion: user-authored notes and optional suggestions.
 
 AI outputs do not become authoritative catalog fields until approved. The user can disable or remove all AI model adapters without losing core functionality.
+
+## Desktop platform support
+
+Avalonia 12.2.2 is the dependency baseline, but framework platform claims do not substitute for FruitBox's own tests. The current Avalonia platform matrix identifies Windows 10 22H2 (build 19045) as Tier 2 and Windows 11 22H2/24H2 as Tier 1. Gate 0 must include actual DPI, multi-monitor, accessibility and window activation tests on the supported Windows baseline. Do not advertise a platform based only on compilation.
 
 ## Performance budgets
 

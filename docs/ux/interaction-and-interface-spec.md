@@ -44,6 +44,7 @@ Provide compact/list and visual/card layouts. Preserve geometry and density pref
 - Accessible target sizes and compact mode.
 - Clearly distinguish FruitBox-only actions from FL handoffs.
 - No Insert tile until direct insertion passes the capability gate.
+- Host shortcut tiles may only use a version-tested, user-configured allowlist; never send blind key sequences or multi-step macros that depend on guessed FL focus.
 
 ## FLDock — Companion window
 
@@ -54,6 +55,7 @@ Provide compact/list and visual/card layouts. Preserve geometry and density pref
 - Hide/yield when FL is not active, a modal dialog is present or full-screen mode is detected.
 - Handle monitor removal, docking changes, resolution and DPI changes.
 - Provide a failsafe hotkey to hide/restore FruitBox.
+- Do not claim to dock/manage FL's own floating Playlist, Mixer, Channel Rack or plugin-editor windows. Users differ: some prefer multiple floating windows/monitors, others prefer a compact surface. FruitBox should work alongside both setups.
 
 ## Setup flow
 

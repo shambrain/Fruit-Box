@@ -30,13 +30,13 @@ FruitBox never patches FL Studio, injects code, changes process memory, loads th
 
 ## Recommended technology
 
-- C# on .NET 10 LTS for domain, application and services.
-- Avalonia UI 12.1.x (12.1.4 was the latest release confirmed in the 2027-01-01 review) for desktop UI.
+- C# on **.NET 10 LTS**. .NET 11 is available as STS, but the project chooses LTS for the longer support horizon.
+- **Avalonia UI 12.2.2** as the January 1, 2027 verified stable baseline; update only after checking release notes and UI/platform regression tests.
 - SQLite for local state; use FTS5 for indexed search when the shipped SQLite build supports it.
 - Platform-specific adapters for window tracking, hotkeys, accessibility and host handoff.
 - No C++ helper unless a measured, tested native API requirement cannot be met safely from .NET.
 
-Windows is the first implementation target. The domain model and data formats remain platform-neutral. macOS is a later integration gate, not an untested promise.
+Windows is the first implementation target. The domain model and data formats remain platform-neutral. Avalonia lists Windows 10 22H2 as Tier 2; Windows 10 compatibility must be tested explicitly. macOS is a later integration gate, not an untested promise.
 
 ## Read these documents
 
