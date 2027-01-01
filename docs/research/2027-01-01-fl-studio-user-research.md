@@ -84,6 +84,8 @@ Community evidence:
   - https://forum.image-line.com/viewtopic.php?t=339259
 - January 2026 Reddit discussion: user with 200+ plugins reports long verification scans; replies describe initialization work and narrower search paths.
   - https://www.reddit.com/r/flstudio/comments/1qifz10
+- August 2026 Reddit discussion: a user reports more than 1,000 scanned plugins and describes narrowing the active list to roughly 300 favorites, sorting by vendor and using the Plugin Manager's Find field. Replies also discuss 4K scaling and very small legacy plugin interfaces. This is an individual workflow report, not a product-wide measurement.
+  - https://www.reddit.com/r/FL_Studio/comments/1w1pdv4
 
 Product response:
 - Do not replace FL's scanner or load plugins to test them.
@@ -113,7 +115,7 @@ Product response:
 Native search is present but fragmented:
 - Plugin Picker typing filters the picker and arrow keys navigate entries/categories.
 - Browser Find and Smart Find locate Browser content.
-- Plugin Manager exposes scan, plugin metadata and favorites/category controls.
+- Plugin Manager exposes scan, plugin metadata and favorites/category controls; a current community report also identifies its own Find field and vendor sorting. This is not the same as a global palette across user tags, collections, aliases and actions.
 - 2026.2 introduced shortcut customization for Toolbar, Main Menu and Channel Rack; 2026.2.2 added a conflicts-only shortcut-editor view.
 
 There is still a distinct opportunity for a unified palette that searches plugins, custom tags, aliases, collections, recent items and FruitBox commands together.
